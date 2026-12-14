@@ -19,7 +19,7 @@ curl -fsSL https://raw.githubusercontent.com/Cleotic/cleotic-cli/main/install.sh
 Install a specific release:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Cleotic/cleotic-cli/main/install.sh | CLEOTIC_VERSION=v0.6.1 sh
+curl -fsSL https://raw.githubusercontent.com/Cleotic/cleotic-cli/main/install.sh | CLEOTIC_VERSION=v0.7.0 sh
 ```
 
 Install to a different directory (default is `$HOME/.local/bin`):
@@ -67,7 +67,11 @@ cleotic auth login
 ```
 
 Login opens your browser and signs you in as your Cleotic user. Tokens
-are stored in your OS keychain and refreshed automatically. Over SSH, or
+are stored in your OS keychain and refreshed automatically. On a Linux
+machine with no keychain service (no Secret Service, as on most
+headless servers), they're saved instead in
+`~/.config/cleotic/session.json`, which only your user can read, and
+login tells you so. Over SSH, or
 anywhere without a local browser, the CLI prints a link to open on any
 device and asks you to paste the code shown after you sign in; pass
 `--no-browser` to choose this yourself.
@@ -119,6 +123,8 @@ cleotic opportunities list <project-id>    # the brand's opportunity inbox
 cleotic opportunities show <opportunity-id> --project <project-id>
 cleotic ai-traffic summary <project-id> --from 2026-10-01 --to 2026-10-31
 cleotic ai-traffic pages <project-id> --json   # every page, last 30 days
+cleotic site-pages list <project-id>       # the website's pages and their AI signals
+cleotic site-pages show <site-page-id> --project <project-id>
 cleotic reports list <project-id>          # the brand's client reports
 cleotic reports show <report-id> --project <project-id>
 
@@ -178,7 +184,8 @@ wins:
 
 The config file lives at `~/.config/cleotic/config.yaml` (honoring
 `XDG_CONFIG_HOME`). Browser-login tokens are never written there — they
-stay in the OS keychain.
+stay in the OS keychain, or in `session.json` next to it on a machine
+with no keychain.
 
 ## Release Assets
 
@@ -188,10 +195,10 @@ and `x86_64`.
 The release asset filenames include the CLI version:
 
 ```text
-cleotic_0.6.1_mac-os_arm64.tar.gz
-cleotic_0.6.1_mac-os_x86_64.tar.gz
-cleotic_0.6.1_linux_arm64.tar.gz
-cleotic_0.6.1_linux_x86_64.tar.gz
+cleotic_0.7.0_mac-os_arm64.tar.gz
+cleotic_0.7.0_mac-os_x86_64.tar.gz
+cleotic_0.7.0_linux_arm64.tar.gz
+cleotic_0.7.0_linux_x86_64.tar.gz
 ```
 
 Each archive has a matching `.sha256` checksum file.
